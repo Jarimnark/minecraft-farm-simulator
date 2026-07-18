@@ -7,6 +7,15 @@ your game**.
 - **Game version:** Minecraft Java Edition 1.21.x
 - **Farms:** iron farm, skeleton spawner farm, spider spawner farm, general
   monster (dark room) farm — more coming.
+
+## Farms
+
+| Farm | Tutorial | Import files | Status |
+|------|----------|--------------|--------|
+| Skeleton Spawner XP Farm | [docs/farms/skeleton-spawner-farm.md](docs/farms/skeleton-spawner-farm.md) | [exports/skeleton-spawner-farm/](exports/skeleton-spawner-farm/) | ✅ ready |
+| Iron farm | — | — | planned |
+| Spider spawner farm | — | — | planned |
+| General monster farm (dark room) | — | — | planned |
 - **Each farm ships as:** a 3D viewer page, a written tutorial, and ready-to-use
   export files (`.nbt`, `.litematic`, `.schem`) in the [`exports/`](exports/) folder.
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Farm Simulator — 3D Viewer</title>
+  <style>
+    :root {
+      --bg: #14161a;
+      --panel: #1e2128;
+      --panel-border: #2e323c;
+      --text: #e6e8ec;
+      --muted: #9aa1ad;
+      --accent: #5ac86e;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #scene { flex: 1; min-width: 0; position: relative; }
+    #scene canvas { display: block; }
+    #panel {
+      width: 340px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-left: 1px solid var(--panel-border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 { font-size: 1.05rem; }
+    h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--panel-border); border-radius: 6px; padding: 6px;
+    }
+    #description { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    #layer-value { color: var(--accent); font-weight: 600; }
+    #layer-note {
+      font-size: 0.85rem; line-height: 1.45; min-height: 2.4em;
+      background: var(--bg); border-radius: 6px; padding: 8px 10px;
+      border: 1px solid var(--panel-border);
+    }
+    ul { list-style: none; }
+    .mat-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 2px 0; }
+    .mat-row .count { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .swatch {
+      display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+      margin-right: 7px; vertical-align: baseline;
+    }
+    .annotation { font-size: 0.85rem; padding: 6px 0; border-bottom: 1px solid var(--panel-border); }
+    .annotation:last-child { border-bottom: none; }
+    .annotation .label { color: #ffd966; font-weight: 600; }
+    .annotation .pos { color: var(--muted); font-size: 0.75rem; margin-left: 6px; }
+    .annotation .detail { color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    #hint { font-size: 0.75rem; color: var(--muted); }
+    footer { margin-top: auto; font-size: 0.75rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="scene"></div>
+  <aside id="panel">
+    <div>
+      <h1 id="farm-name">Minecraft Farm Simulator</h1>
+      <p id="description"></p>
+    </div>
+    <div>
+      <h2>Farm</h2>
+      <select id="farm-select"></select>
+    </div>
+    <div>
+      <h2>Layer <span id="layer-value"></span></h2>
+      <input type="range" id="layer-slider" min="0" max="1" step="1" value="1" />
+      <p id="hint">Drag to step through the build one Y-layer at a time. Right of the slider = whole farm.</p>
+      <div id="layer-note"></div>
+    </div>
+    <div>
+      <h2 id="materials-title">Materials — this layer</h2>
+      <ul id="materials"></ul>
+    </div>
+    <div>
+      <h2>Annotations — this layer</h2>
+      <ul id="annotations"></ul>
+    </div>
+    <footer>
+      Import files (.nbt / .litematic / .schem) live in the repo's
+      <a href="https://github.com/Jarimnark/minecraft-farm-simulator/tree/main/exports" target="_blank" rel="noreferrer">exports/</a> folder.
+    </footer>
+  </aside>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
